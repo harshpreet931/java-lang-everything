@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { Series } from "@/components/site/Series";
-import { Bedrock } from "@/components/site/Bedrock";
-import s from "./bedrock.module.css";
+import { QuietObject } from "@/components/site/QuietObject";
+import q from "./quiet.module.css";
+import s from "./floor.module.css";
 
 /**
- * calm paper above (author, nav, colophon, the sibling book), then the address line, then the floor:
- * the bottom of the address space, where "everything" is built from heap dots (Bedrock.tsx).
+ * calm paper above (author, nav, colophon, the sibling book), then the floor: the bottom of the jars the
+ * home page opens on. the same book-colour field, one small jar, one Object. that's everything.
  */
 export function Footer() {
   return (
@@ -65,15 +66,16 @@ export function Footer() {
           </p>
           <Series />
         </div>
-        <div className="mt-11 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2 pb-3.5" aria-hidden>
-          <span className="font-addr text-11 text-faint">0x00000000 · the bottom of the address space</span>
-          <span className="font-body text-14 leading-[1.3] text-faint italic">
-            <span className={s.hintLamp}>the floor is a heap. bring a lamp.</span>
-            <span className={s.hintTap}>tap the floor.</span>
-          </span>
-        </div>
       </div>
-      <Bedrock />
+      <div className={`${q.field} ${s.floor}`} aria-hidden>
+        <div className={q.line}>
+          <span className={`${q.word} ${q.l}`}>that&apos;s</span>
+          <QuietObject variant="floor" className={`${q.obj} ${s.obj}`} label="one small jar holding one amber dot: Object" />
+          <span className={`${q.word} ${q.r}`}>everything</span>
+        </div>
+        <span className={`${q.tick} ${s.tl}`}>0x00000000</span>
+        <span className={`${q.tick} ${s.tr}`}>the bottom of the address space</span>
+      </div>
     </footer>
   );
 }
