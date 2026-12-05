@@ -1,18 +1,16 @@
-import { renderOg, ogSize } from "@/lib/og";
-import { totalChapters } from "@/content/curriculum";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { ogSize } from "@/lib/og";
 
-export const alt = "java.lang.everything: java, all the way down.";
+// the home share card is the hero itself: the object on the book colour, the title split around it.
+// it is a still rendered from the live engine (components/site/quiet.ts) in a browser, so it shows the real
+// drawing, fonts and grain. re-render it when the hero changes. part and chapter cards stay generated (lib/og).
+export const alt = "java.lang.everything: java, all the way down. a glass jar holding a jar holding a jar, down to one amber dot, Object";
 export const size = ogSize;
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 export const dynamic = "force-static";
 
-export default function Image() {
-  return renderOg({
-    address: "everything",
-    title: "java, all the way down",
-    blurb: `a free book that draws java instead of describing it. ${totalChapters} chapters, from int x = 5 to the garbage collector.`,
-    glyph: "objects",
-    motif: "heap",
-    big: true,
-  });
+export default async function Image() {
+  const jpg = await readFile(join(process.cwd(), "src/assets/og/home.jpg"));
+  return new Response(new Uint8Array(jpg), { headers: { "content-type": "image/jpeg" } });
 }
